@@ -1,0 +1,43 @@
+# Loco configuration file
+
+logger:
+  enable: true
+  pretty_backtrace: true
+  level: <%= get_env(name="LOG_LEVEL", default="info") %>
+  format: compact
+
+server:
+  port: <%= get_env(name="PORT", default="5150") %>
+  binding: <%= get_env(name="BINDING", default="localhost") %>
+  host: <%= get_env(name="SERVER_HOST", default="http://localhost") %>
+
+  middlewares:
+    cors:
+      enable: true
+      allow_origins:
+        - "<%= get_env(name='CORS_ORIGIN_1', default='http://localhost:5173') %>"
+        - "<%= get_env(name='CORS_ORIGIN_2', default='http://127.0.0.1:5173') %>"
+        - "<%= get_env(name='CORS_ORIGIN_3', default='http://localhost:5174') %>"
+        - "<%= get_env(name='CORS_ORIGIN_4', default='http://127.0.0.1:5174') %>"
+      allow_methods:
+        - GET
+        - POST
+        - PUT
+        - DELETE
+        - OPTIONS
+      allow_headers:
+        - Content-Type
+
+workers:
+  mode: BackgroundAsync
+
+database:
+  uri: <%= get_env(name="DATABASE_URL") %>
+  enable_logging: <%= get_env(name="DB_LOGGING", default="false") %>
+  connect_timeout: <%= get_env(name="DB_CONNECT_TIMEOUT", default="500") %>
+  idle_timeout: <%= get_env(name="DB_IDLE_TIMEOUT", default="500") %>
+  min_connections: <%= get_env(name="DB_MIN_CONNECTIONS", default="1") %>
+  max_connections: <%= get_env(name="DB_MAX_CONNECTIONS", default="5") %>
+  auto_migrate: false
+  dangerously_truncate: false
+  dangerously_recreate: false

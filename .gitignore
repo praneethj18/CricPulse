@@ -1,0 +1,32 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Frontend dependencies
+frontend/node_modules/
+frontend/dist/
+
+# Backend build artifacts
+backend/target/
+backend/target-codex/
+backend/debug/
+
+# IDE files
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Rust backup files
+**/*.rs.bk
+*.pdb
+
+# SQLite databases
+*.sqlite
+*.sqlite-*
