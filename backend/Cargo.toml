@@ -48,8 +48,11 @@ required-features = []
 [dev-dependencies]
 # `testing-core` leaves out the HTML selector assertions (`assert_css_*`);
 # switch to `testing` to get them, at the cost of a slower first `cargo test`.
-loco-rs = { workspace = true, features = ["testing-core"] }
+loco-rs = { workspace = true, features = ["testing-core", "db-sqlite"] }
 serial_test = { version = "3.1.1" }
+# Request tests use an isolated SQLite database. Enable SQLite only for test
+# builds; the production backend stays PostgreSQL-only.
+migration = { path = "migration", features = ["sqlite-tests"] }
 
 # Dependencies build without debug info. Your own crates keep it, so
 # breakpoints and backtraces in app code work as before; this roughly halves

@@ -25,10 +25,13 @@ impl From<crate::models::_entities::performances::Model> for PerformanceDto {
 
 #[derive(serde::Serialize, serde::Deserialize, TS, Clone, utoipa::ToSchema)]
 pub struct SavePerformance {
+    #[schema(minimum = 1, maximum = 2147483647)]
     #[ts(type = "number")]
-    pub player_id: i32,
+    pub player_id: i64,
+    #[schema(minimum = 0, maximum = 2147483647)]
     #[ts(type = "number")]
-    pub runs: i32,
+    pub runs: i64,
+    #[schema(minimum = 0, maximum = 2147483647)]
     #[ts(type = "number")]
-    pub wickets: i32,
+    pub wickets: i64,
 }

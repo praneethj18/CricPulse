@@ -31,7 +31,10 @@ fn not_found() -> Response {
 }
 
 fn valid(params: &SavePerformance) -> bool {
-    params.player_id > 0 && params.runs >= 0 && params.wickets >= 0
+    params.player_id > 0
+        && params.player_id <= i64::from(i32::MAX)
+        && (0..=i64::from(i32::MAX)).contains(&params.runs)
+        && (0..=i64::from(i32::MAX)).contains(&params.wickets)
 }
 
 async fn player_exists(ctx: &AppContext, player_id: i32) -> Result<bool> {
@@ -43,9 +46,9 @@ async fn player_exists(ctx: &AppContext, player_id: i32) -> Result<bool> {
 
 fn values(params: SavePerformance) -> ActiveModel {
     ActiveModel {
-        player_id: Set(params.player_id),
-        runs: Set(params.runs),
-        wickets: Set(params.wickets),
+        player_id: Set(params.player_id as i32),
+        runs: Set(params.runs as i32),
+        wickets: Set(params.wickets as i32),
         ..Default::default()
     }
 }
@@ -112,7 +115,7 @@ pub(crate) async fn create(
         ));
     }
 
-    if !player_exists(&ctx, params.player_id).await? {
+    if !player_exists(&ctx, params.player_id as i32).await? {
         return Ok(invalid("Player does not exist."));
     }
 
@@ -146,7 +149,7 @@ pub(crate) async fn update(
         ));
     }
 
-    if !player_exists(&ctx, params.player_id).await? {
+    if !player_exists(&ctx, params.player_id as i32).await? {
         return Ok(invalid("Player does not exist."));
     }
 
